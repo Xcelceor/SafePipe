@@ -16,11 +16,21 @@ SafePipe is a YouTube app for Android that needs no Google account. It lets a pa
 
 The rest comes from NewPipe, including subscriptions, background play, pop-up player, downloads and local playlists. See the [NewPipe README](doc/README.md) for the full list.
 
+## Screenshots
+
+| Side menu without trending entries | Parental controls | Search asks for the code |
+| :---: | :---: | :---: |
+| <img src="doc/screenshots/side-menu.png" width="240" alt="Side menu without trending entries"> | <img src="doc/screenshots/parental-controls.png" width="240" alt="Parental controls"> | <img src="doc/screenshots/search-lock.png" width="240" alt="Search asks for the code"> |
+| **Settings asks for the code** | **Choose the side menu entries** | **Watching a video** |
+| <img src="doc/screenshots/settings-lock.png" width="240" alt="Settings asks for the code"> | <img src="doc/screenshots/side-menu-contents.png" width="240" alt="Choose the side menu entries"> | <img src="doc/screenshots/video.png" width="240" alt="Watching a video"> |
+
+The video shown is [Big Buck Bunny](https://peach.blender.org/) by the Blender Foundation, licensed under CC BY 3.0.
+
 ## Set up parental controls
 
 1. Open **Settings > Parental controls**.
 2. Turn on **Require parental code for search** and choose a code.
-3. To remove the Trending tab from the main screen, go to **Settings > Content > Content of main page**.
+3. The main screen starts on a tab of trending live streams, which opens without the code. To remove it, go to **Settings > Content > Content of main page**.
 
 ## Limits to know about
 
