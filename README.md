@@ -11,6 +11,7 @@ SafePipe is a YouTube app for Android that needs no Google account. It lets a pa
 - **Code protection.** The code is 4 to 12 digits and is stored as a salted hash. After 5 wrong tries, code entry pauses for 60 seconds.
 - **YouTube only.** SoundCloud, PeerTube, Bandcamp and media.ccc.de are not available, and their links are not opened.
 - **No trending entries in the side menu.** Trending, Live, trending music, gaming, movies and podcasts are removed.
+- **No trending tab on the main screen by default.** The app opens on What's New, Subscriptions and Bookmarked Playlists. A parent can add a trending tab back under Settings > Content > Content of main page.
 - **Adjustable side menu.** Choose which entries appear under Settings > Content > Contents of side menu.
 - **Its own name, icon and colours.** SafePipe installs next to NewPipe instead of replacing it.
 
@@ -30,7 +31,6 @@ The video shown is [Big Buck Bunny](https://peach.blender.org/) by the Blender F
 
 1. Open **Settings > Parental controls**.
 2. Turn on **Require parental code for search** and choose a code.
-3. The main screen starts on a tab of trending live streams, which opens without the code. To remove it, go to **Settings > Content > Content of main page**.
 
 ## Limits to know about
 
