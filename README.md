@@ -27,6 +27,13 @@ The rest comes from NewPipe, including subscriptions, background play, pop-up pl
 
 The video shown is [Big Buck Bunny](https://peach.blender.org/) by the Blender Foundation, licensed under CC BY 3.0.
 
+## Install
+
+1. On your Android phone (Android 6 or newer), download the APK from the [latest release](https://github.com/Xcelceor/SafePipe/releases/latest).
+2. Open it. If Android asks, allow your browser to install apps.
+
+SafePipe does not update itself. To update, install a newer APK from the same page over the old one. This keeps your data.
+
 ## Set up parental controls
 
 1. Open **Settings > Parental controls**.
@@ -42,8 +49,6 @@ SafePipe locks search and settings. It does not filter videos.
 
 ## Build it
 
-SafePipe needs Android 6 or newer.
-
 1. Clone this repository and open it in [Android Studio](https://developer.android.com/studio).
 2. Let Gradle finish syncing.
 3. Connect a phone with USB debugging turned on, and press **Run**.
@@ -56,7 +61,7 @@ To build from a terminal with JDK 21 and the Android SDK installed:
 
 The APK is written to `app/build/outputs/apk/debug/`.
 
-SafePipe does not update itself. Install a newer build over the old one, signed with the same key, to keep your data.
+An APK you build yourself is signed with a different key, so it cannot update one from the releases page.
 
 ## Credits and license
 
