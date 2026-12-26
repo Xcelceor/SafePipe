@@ -1525,4 +1525,39 @@
         <item>@string/image_quality_medium_key</item>
         <item>@string/image_quality_high_key</item>
     </string-array>
+
+    <!-- SafePipe parental controls -->
+    <string name="parental_pref_screen_key">parental_pref_screen_key</string>
+    <string name="parental_block_search_key">parental_block_search</string>
+    <string name="parental_change_pin_key">parental_change_pin</string>
+    <string name="parental_pin_hash_key">parental_pin_hash</string>
+    <string name="parental_pin_salt_key">parental_pin_salt</string>
+
+    <!-- SafePipe side menu (hamburger menu) contents -->
+    <string name="side_menu_content_key">side_menu_content</string>
+    <string name="side_menu_subscriptions">side_menu_subscriptions</string>
+    <string name="side_menu_feed">side_menu_feed</string>
+    <string name="side_menu_bookmarks">side_menu_bookmarks</string>
+    <string name="side_menu_downloads">side_menu_downloads</string>
+    <string name="side_menu_history">side_menu_history</string>
+    <string name="side_menu_donation">side_menu_donation</string>
+    <string name="side_menu_about">side_menu_about</string>
+    <string-array name="side_menu_content_value_list" translatable="false">
+        <item>@string/side_menu_subscriptions</item>
+        <item>@string/side_menu_feed</item>
+        <item>@string/side_menu_bookmarks</item>
+        <item>@string/side_menu_downloads</item>
+        <item>@string/side_menu_history</item>
+        <item>@string/side_menu_donation</item>
+        <item>@string/side_menu_about</item>
+    </string-array>
+    <string-array name="side_menu_content_description_list" translatable="false">
+        <item>@string/tab_subscriptions</item>
+        <item>@string/fragment_feed_title</item>
+        <item>@string/tab_bookmarks</item>
+        <item>@string/downloads</item>
+        <item>@string/action_history</item>
+        <item>@string/donation_title</item>
+        <item>@string/tab_about</item>
+    </string-array>
 </resources>

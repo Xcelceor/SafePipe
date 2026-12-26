@@ -67,6 +67,7 @@ import org.schabi.newpipe.databinding.InstanceSpinnerLayoutBinding;
 import org.schabi.newpipe.databinding.ToolbarLayoutBinding;
 import org.schabi.newpipe.error.ErrorUtil;
 import org.schabi.newpipe.extractor.NewPipe;
+import org.schabi.newpipe.extractor.ServiceList;
 import org.schabi.newpipe.extractor.StreamingService;
 import org.schabi.newpipe.extractor.comments.CommentsInfoItem;
 import org.schabi.newpipe.extractor.exceptions.ExtractionException;
@@ -81,11 +82,11 @@ import org.schabi.newpipe.player.Player;
 import org.schabi.newpipe.player.event.OnKeyDownListener;
 import org.schabi.newpipe.player.helper.PlayerHolder;
 import org.schabi.newpipe.player.playqueue.PlayQueue;
+import org.schabi.newpipe.settings.ParentalControl;
 import org.schabi.newpipe.settings.UpdateSettingsFragment;
 import org.schabi.newpipe.settings.migration.MigrationManager;
 import org.schabi.newpipe.util.Constants;
 import org.schabi.newpipe.util.DeviceUtils;
-import org.schabi.newpipe.util.KioskTranslator;
 import org.schabi.newpipe.util.Localization;
 import org.schabi.newpipe.util.NavigationHelper;
 import org.schabi.newpipe.util.PeertubeHelper;
@@ -101,8 +102,11 @@ import org.schabi.newpipe.views.FocusOverlayView;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 public class MainActivity extends AppCompatActivity {
     private static final String TAG = "MainActivity";
@@ -292,19 +296,8 @@ public class MainActivity extends AppCompatActivity {
                 .add(R.id.menu_tabs_group, ITEM_ID_HISTORY, ORDER, R.string.action_history)
                 .setIcon(R.drawable.ic_history);
 
-        //Kiosks
-        final int currentServiceId = ServiceHelper.getSelectedServiceId(this);
-        final StreamingService service = NewPipe.getService(currentServiceId);
-
-        int kioskMenuItemId = 0;
-
-        for (final String ks : service.getKioskList().getAvailableKiosks()) {
-            drawerLayoutBinding.navigation.getMenu()
-                    .add(R.id.menu_kiosks_group, kioskMenuItemId, 0, KioskTranslator
-                            .getTranslatedKioskName(ks, this))
-                    .setIcon(KioskTranslator.getKioskIcon(ks));
-            kioskMenuItemId++;
-        }
+        // SafePipe: kiosks (Trending, Live, Trending music, Gaming trends,
+        // Trending movies and shows, Trending podcasts) are intentionally not shown
 
         //Settings and About
         drawerLayoutBinding.navigation.getMenu()
@@ -317,6 +310,48 @@ public class MainActivity extends AppCompatActivity {
         drawerLayoutBinding.navigation.getMenu()
                 .add(R.id.menu_options_about_group, ITEM_ID_ABOUT, ORDER, R.string.tab_about)
                 .setIcon(R.drawable.ic_info_outline);
+
+        updateDrawerItemsVisibility();
+    }
+
+    /**
+     * SafePipe: shows or hides the side menu items according to the
+     * "Contents of side menu" setting. Settings is always shown.
+     */
+    private void updateDrawerItemsVisibility() {
+        if (servicesShown) {
+            return; // the menu currently lists services, not the normal items
+        }
+        final Set<String> allItems = new HashSet<>(Arrays.asList(
+                getResources().getStringArray(R.array.side_menu_content_value_list)));
+        final Set<String> shown = sharedPreferences.getStringSet(
+                getString(R.string.side_menu_content_key), allItems);
+        final boolean isHistoryEnabled = sharedPreferences.getBoolean(
+                getString(R.string.enable_watch_history_key), true);
+        final Menu menu = drawerLayoutBinding.navigation.getMenu();
+
+        setDrawerItemVisible(menu, ITEM_ID_SUBSCRIPTIONS,
+                shown.contains(getString(R.string.side_menu_subscriptions)));
+        setDrawerItemVisible(menu, ITEM_ID_FEED,
+                shown.contains(getString(R.string.side_menu_feed)));
+        setDrawerItemVisible(menu, ITEM_ID_BOOKMARKS,
+                shown.contains(getString(R.string.side_menu_bookmarks)));
+        setDrawerItemVisible(menu, ITEM_ID_DOWNLOADS,
+                shown.contains(getString(R.string.side_menu_downloads)));
+        setDrawerItemVisible(menu, ITEM_ID_HISTORY, isHistoryEnabled
+                && shown.contains(getString(R.string.side_menu_history)));
+        setDrawerItemVisible(menu, ITEM_ID_DONATION,
+                shown.contains(getString(R.string.side_menu_donation)));
+        setDrawerItemVisible(menu, ITEM_ID_ABOUT,
+                shown.contains(getString(R.string.side_menu_about)));
+    }
+
+    private static void setDrawerItemVisible(final Menu menu, final int itemId,
+                                             final boolean visible) {
+        final MenuItem item = menu.findItem(itemId);
+        if (item != null) {
+            item.setVisible(visible);
+        }
     }
 
     private boolean drawerItemSelected(final MenuItem item) {
@@ -342,13 +377,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void changeService(final MenuItem item) {
-        drawerLayoutBinding.navigation.getMenu()
-                .getItem(ServiceHelper.getSelectedServiceId(this))
-                .setChecked(false);
-        ServiceHelper.setSelectedServiceId(this, item.getItemId());
-        drawerLayoutBinding.navigation.getMenu()
-                .getItem(ServiceHelper.getSelectedServiceId(this))
-                .setChecked(true);
+        // SafePipe: only YouTube is available, so there is nothing to switch to
+        ServiceHelper.setSelectedServiceId(this, ServiceList.YouTube.getServiceId());
+        item.setChecked(true);
     }
 
     private void tabSelected(final MenuItem item) {
@@ -441,6 +472,10 @@ public class MainActivity extends AppCompatActivity {
 
     private void showServices() {
         for (final StreamingService s : NewPipe.getServices()) {
+            // SafePipe: only YouTube is available
+            if (s.getServiceId() != ServiceList.YouTube.getServiceId()) {
+                continue;
+            }
             final String title = s.getServiceInfo().getName();
 
             final MenuItem menuItem = drawerLayoutBinding.navigation.getMenu()
@@ -453,7 +488,7 @@ public class MainActivity extends AppCompatActivity {
             }
         }
         drawerLayoutBinding.navigation.getMenu()
-                .getItem(ServiceHelper.getSelectedServiceId(this))
+                .getItem(0)
                 .setChecked(true);
     }
 
@@ -554,10 +589,7 @@ public class MainActivity extends AppCompatActivity {
             NavigationHelper.openMainActivity(this);
         }
 
-        final boolean isHistoryEnabled = sharedPreferences.getBoolean(
-                getString(R.string.enable_watch_history_key), true);
-        drawerLayoutBinding.navigation.getMenu().findItem(ITEM_ID_HISTORY)
-                .setVisible(isHistoryEnabled);
+        updateDrawerItemsVisibility();
     }
 
     @Override
@@ -851,10 +883,21 @@ public class MainActivity extends AppCompatActivity {
                     searchString = "";
                 }
                 final int serviceId = intent.getIntExtra(Constants.KEY_SERVICE_ID, 0);
-                NavigationHelper.openSearchFragment(
-                        getSupportFragmentManager(),
-                        serviceId,
-                        searchString);
+                if (ParentalControl.isSearchAllowed(this)) {
+                    NavigationHelper.openSearchFragment(
+                            getSupportFragmentManager(),
+                            serviceId,
+                            searchString);
+                } else {
+                    // SafePipe: search is locked, go to the main page and ask for the code
+                    NavigationHelper.gotoMainFragment(getSupportFragmentManager());
+                    final String finalSearchString = searchString;
+                    ParentalControl.runWithSearchAccess(this, () ->
+                            NavigationHelper.openSearchFragment(
+                                    getSupportFragmentManager(),
+                                    serviceId,
+                                    finalSearchString));
+                }
 
             } else {
                 NavigationHelper.gotoMainFragment(getSupportFragmentManager());

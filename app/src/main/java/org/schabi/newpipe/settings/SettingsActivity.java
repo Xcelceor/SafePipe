@@ -98,6 +98,15 @@ public class SettingsActivity extends AppCompatActivity implements
         setContentView(settingsLayoutBinding.getRoot());
         initSearch(settingsLayoutBinding, restored);
 
+        // SafePipe: once a parental code is set, settings require it
+        if (ParentalControl.hasPin(this) && !ParentalControl.isSettingsUnlocked()) {
+            settingsLayoutBinding.getRoot().setVisibility(View.INVISIBLE);
+            ParentalControl.askForPinOrElse(this, R.string.parental_enter_pin_title, () -> {
+                ParentalControl.setSettingsUnlocked(true);
+                settingsLayoutBinding.getRoot().setVisibility(View.VISIBLE);
+            }, this::finish);
+        }
+
         setSupportActionBar(settingsLayoutBinding.settingsToolbarLayout.toolbar);
 
         if (restored) {
@@ -189,6 +198,10 @@ public class SettingsActivity extends AppCompatActivity implements
 
     @Override
     protected void onDestroy() {
+        if (isFinishing()) {
+            // SafePipe: lock settings again when leaving them
+            ParentalControl.setSettingsUnlocked(false);
+        }
         setMenuSearchItem(null);
         searchFragment = null;
         super.onDestroy();

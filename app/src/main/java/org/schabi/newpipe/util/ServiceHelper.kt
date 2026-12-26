@@ -13,11 +13,9 @@ import androidx.preference.PreferenceManager
 import com.grack.nanojson.JsonParser
 import java.util.concurrent.TimeUnit
 import org.schabi.newpipe.R
-import org.schabi.newpipe.extractor.NewPipe
 import org.schabi.newpipe.extractor.ServiceList
 import org.schabi.newpipe.extractor.StreamingService
 import org.schabi.newpipe.extractor.services.peertube.PeertubeInstance
-import org.schabi.newpipe.ktx.getStringSafe
 
 object ServiceHelper {
     private val DEFAULT_FALLBACK_SERVICE: StreamingService = ServiceList.YouTube
@@ -90,15 +88,13 @@ object ServiceHelper {
         return (getSelectedService(context) ?: DEFAULT_FALLBACK_SERVICE).serviceId
     }
 
+    /**
+     * SafePipe: YouTube is the only available service, whatever is stored in the preferences.
+     */
     @JvmStatic
+    @Suppress("UNUSED_PARAMETER")
     fun getSelectedService(context: Context): StreamingService? {
-        val serviceName: String = PreferenceManager.getDefaultSharedPreferences(context)
-            .getStringSafe(
-                context.getString(R.string.current_service_key),
-                context.getString(R.string.default_service_value)
-            )
-
-        return runCatching { NewPipe.getService(serviceName) }.getOrNull()
+        return ServiceList.YouTube
     }
 
     @JvmStatic
@@ -122,11 +118,9 @@ object ServiceHelper {
     }
 
     @JvmStatic
-    fun setSelectedServiceId(context: Context, serviceId: Int) {
-        val serviceName = runCatching { NewPipe.getService(serviceId).serviceInfo.name }
-            .getOrDefault(DEFAULT_FALLBACK_SERVICE.serviceInfo.name)
-
-        setSelectedServicePreferences(context, serviceName)
+    fun setSelectedServiceId(context: Context, @Suppress("UNUSED_PARAMETER") serviceId: Int) {
+        // SafePipe: always stay on YouTube
+        setSelectedServicePreferences(context, ServiceList.YouTube.serviceInfo.name)
     }
 
     private fun setSelectedServicePreferences(context: Context, serviceName: String?) {

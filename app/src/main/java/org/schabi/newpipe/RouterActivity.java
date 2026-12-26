@@ -55,6 +55,7 @@ import org.schabi.newpipe.error.ReCaptchaActivity;
 import org.schabi.newpipe.error.UserAction;
 import org.schabi.newpipe.extractor.Info;
 import org.schabi.newpipe.extractor.NewPipe;
+import org.schabi.newpipe.extractor.ServiceList;
 import org.schabi.newpipe.extractor.StreamingService;
 import org.schabi.newpipe.extractor.StreamingService.LinkType;
 import org.schabi.newpipe.extractor.channel.ChannelInfo;
@@ -235,7 +236,10 @@ public class RouterActivity extends AppCompatActivity {
                         }
 
                         // return whether the url was found to be supported or not
-                        return currentLinkType != LinkType.NONE;
+                        // SafePipe: only YouTube links are supported
+                        return currentLinkType != LinkType.NONE
+                                && currentService.getServiceId()
+                                == ServiceList.YouTube.getServiceId();
                     } catch (final ExtractionException e) {
                         // this can be reached only when the url is completely unsupported
                         return false;

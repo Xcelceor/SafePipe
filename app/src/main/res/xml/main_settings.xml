@@ -5,6 +5,13 @@
     android:title="@string/settings">
 
     <PreferenceScreen
+        android:fragment="org.schabi.newpipe.settings.ParentalSettingsFragment"
+        android:icon="@drawable/ic_child_care"
+        android:key="@string/parental_pref_screen_key"
+        android:title="@string/parental_settings_title"
+        app:iconSpaceReserved="false" />
+
+    <PreferenceScreen
         android:fragment="org.schabi.newpipe.settings.VideoAudioSettingsFragment"
         android:icon="@drawable/ic_headset"
         android:title="@string/settings_category_video_audio_title"

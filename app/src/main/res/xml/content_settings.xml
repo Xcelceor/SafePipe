@@ -49,6 +49,16 @@
         app:iconSpaceReserved="false" />
 
     <MultiSelectListPreference
+        android:key="@string/side_menu_content_key"
+        android:summary="@string/side_menu_content_summary"
+        android:title="@string/side_menu_content"
+        android:entries="@array/side_menu_content_description_list"
+        android:entryValues="@array/side_menu_content_value_list"
+        android:defaultValue="@array/side_menu_content_value_list"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false" />
+
+    <MultiSelectListPreference
         android:key="@string/show_channel_tabs_key"
         android:summary="@string/show_channel_tabs_summary"
         android:title="@string/show_channel_tabs"

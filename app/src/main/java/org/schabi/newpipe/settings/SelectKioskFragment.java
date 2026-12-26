@@ -22,6 +22,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import org.schabi.newpipe.R;
 import org.schabi.newpipe.error.ErrorUtil;
 import org.schabi.newpipe.extractor.NewPipe;
+import org.schabi.newpipe.extractor.ServiceList;
 import org.schabi.newpipe.extractor.StreamingService;
 import org.schabi.newpipe.util.KioskTranslator;
 import org.schabi.newpipe.util.ServiceHelper;
@@ -90,6 +91,10 @@ public class SelectKioskFragment extends DialogFragment {
 
         SelectKioskAdapter() throws Exception {
             for (final StreamingService service : NewPipe.getServices()) {
+                // SafePipe: only YouTube is available
+                if (service.getServiceId() != ServiceList.YouTube.getServiceId()) {
+                    continue;
+                }
                 for (final String kioskId : service.getKioskList().getAvailableKiosks()) {
                     final String name = String.format(getString(R.string.service_kiosk_string),
                             service.getServiceInfo().getName(),

@@ -905,4 +905,26 @@
     <string name="api23_requirement_dialog_title">NewPipe is dropping support for Android 5</string>
     <string name="api23_requirement_dialog_message">Unfortunately NewPipe depends on a few libraries that dropped support for Android 5.0 and 5.1. The next NewPipe release will therefore only work on devices with Android 6 or higher, sadly. Read more in the blogpost.</string>
     <string name="api23_requirement_dialog_blogpost">Blogpost</string>
+    <!-- SafePipe parental controls -->
+    <string name="parental_settings_title">Parental controls</string>
+    <string name="parental_block_search_title">Require parental code for search</string>
+    <string name="parental_block_search_summary">When on, search is unavailable until the parental code is entered</string>
+    <string name="parental_set_pin_title">Set parental code</string>
+    <string name="parental_set_pin_message">Choose a numeric code of at least %1$d digits. You will need it to use search and to open settings.</string>
+    <string name="parental_change_pin_title">Change parental code</string>
+    <string name="parental_change_pin_summary">A parental code is set</string>
+    <string name="parental_no_pin_summary">No parental code set yet</string>
+    <string name="parental_enter_pin_title">Enter parental code</string>
+    <string name="parental_enter_current_pin_title">Enter current parental code</string>
+    <string name="parental_unlock_search_title">Enter parental code to search</string>
+    <string name="parental_pin_hint">Parental code</string>
+    <string name="parental_new_pin_hint">New code</string>
+    <string name="parental_confirm_pin_hint">Repeat new code</string>
+    <string name="parental_pin_too_short">The code must have at least %1$d digits</string>
+    <string name="parental_pin_mismatch">The codes do not match</string>
+    <string name="parental_pin_saved">Parental code saved</string>
+    <string name="parental_wrong_pin">Wrong parental code</string>
+    <string name="side_menu_content">Contents of side menu</string>
+    <string name="side_menu_content_summary">Which items are shown in the side menu (Settings is always shown)</string>
+    <string name="parental_too_many_attempts">Too many wrong attempts. Try again in %1$d seconds.</string>
 </resources>
